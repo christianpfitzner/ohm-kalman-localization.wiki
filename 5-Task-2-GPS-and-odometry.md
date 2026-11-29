@@ -43,13 +43,13 @@ The correction (3.10)–(3.12) is the same for every sensor. It works for every 
 The odometry gives the velocity $`(v_x^R, v_y^R)`$ in the frame of the robot ([table 2](3-Task-0-the-sensors)); the state holds the velocity in the world frame. Rotated by the heading $`\theta`$ of the odometry, as in lab 1, it becomes the measurement:
 
 ```math
-\hat{\vec y} = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} v_x^R \\ v_y^R \end{pmatrix} . \tag{2}
+\hat{\vec y} = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} v_x^R \\ v_y^R \end{pmatrix} . \qquad\qquad (2)
 ```
 
 The filter predicts it from the velocity in its state. Both components have the standard deviation $`\sigma_v`$, a parameter of the node:
 
 ```math
-\tilde{\vec y} = {\mathbf{H}} \tilde{\vec x} = \begin{pmatrix} v_x \\ v_y \end{pmatrix} , \qquad {\mathbf{R}} = \begin{pmatrix} \sigma_v^2 & 0 \\ 0 & \sigma_v^2 \end{pmatrix} . \tag{3}
+\tilde{\vec y} = {\mathbf{H}} \tilde{\vec x} = \begin{pmatrix} v_x \\ v_y \end{pmatrix} , \qquad {\mathbf{R}} = \begin{pmatrix} \sigma_v^2 & 0 \\ 0 & \sigma_v^2 \end{pmatrix} . \qquad\qquad (3)
 ```
 
 $`{\mathbf{H}}`$ is $`2 \times 4`$ again; it now takes $`v_x`$ and $`v_y`$ out of the state. The position is not measured by the odometry, but it profits: the prediction moves $`x`$ by $`v_x \Delta t`$ (first row of $`{\mathbf{A}}`$), so a correct velocity keeps the position correct between two fixes.

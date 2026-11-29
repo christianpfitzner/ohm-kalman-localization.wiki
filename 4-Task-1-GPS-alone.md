@@ -17,27 +17,23 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 > Prediction from step $`n-1`$ to step $`n`$, here without a known input ($`{\mathbf{B}} \hat{\vec u}_n = 0`$):
 >
 > ```math
-> \tilde{\vec x}_n = {\mathbf{A}}\,\tilde{\vec x}_{n-1}^+ , \qquad \tilde{{\mathbf{P}}}_n = {\mathbf{A}}\,\tilde{{\mathbf{P}}}_{n-1}^+\,{\mathbf{A}}{^{\mathsf{T}}} + {\mathbf{Q}} . \tag{3.6, 3.8}
+> \tilde{\vec x}_n = {\mathbf{A}}\,\tilde{\vec x}_{n-1}^+ , \qquad \tilde{{\mathbf{P}}}_n = {\mathbf{A}}\,\tilde{{\mathbf{P}}}_{n-1}^+\,{\mathbf{A}}{^{\mathsf{T}}} + {\mathbf{Q}} . \qquad\qquad (3.6, 3.8)
 > ```
 >
 > Correction with the measurement $`\hat{\vec y}_n`$ and the predicted measurement $`\tilde{\vec y}_n = {\mathbf{H}}\,\tilde{\vec x}_n`$ (3.7):
 >
 > ```math
-> {\mathbf{K}}_n = \tilde{{\mathbf{P}}}_n {\mathbf{H}}{^{\mathsf{T}}} \big({\mathbf{H}}\,\tilde{{\mathbf{P}}}_n {\mathbf{H}}{^{\mathsf{T}}} + {\mathbf{R}}\big)^{-1} , \tag{3.10}
-> ```
->
-> ```math
-> \tilde{\vec x}_n^+ = \tilde{\vec x}_n + {\mathbf{K}}_n \big(\hat{\vec y}_n - \tilde{\vec y}_n\big) , \tag{3.11}
-> ```
->
-> ```math
-> \tilde{{\mathbf{P}}}_n^+ = \big({\mathbf{I}} - {\mathbf{K}}_n {\mathbf{H}}\big)\,\tilde{{\mathbf{P}}}_n . \tag{3.12}
+> \begin{aligned}
+> {\mathbf{K}}_n &= \tilde{{\mathbf{P}}}_n {\mathbf{H}}{^{\mathsf{T}}} \big({\mathbf{H}}\,\tilde{{\mathbf{P}}}_n {\mathbf{H}}{^{\mathsf{T}}} + {\mathbf{R}}\big)^{-1} , \qquad\qquad (3.10) \\
+> \tilde{\vec x}_n^+ &= \tilde{\vec x}_n + {\mathbf{K}}_n \big(\hat{\vec y}_n - \tilde{\vec y}_n\big) , \qquad\qquad (3.11) \\
+> \tilde{{\mathbf{P}}}_n^+ &= \big({\mathbf{I}} - {\mathbf{K}}_n {\mathbf{H}}\big)\,\tilde{{\mathbf{P}}}_n . \qquad\qquad (3.12)
+> \end{aligned}
 > ```
 >
 > The constant-velocity model of the worked example, here with a step of $`\Delta t`$ seconds:
 >
 > ```math
-> \begin{pmatrix} x\\ y\\ v_x\\ v_y \end{pmatrix}_n = \underbrace{\begin{pmatrix} 1&0&\Delta t&0\\ 0&1&0&\Delta t\\ 0&0&1&0\\ 0&0&0&1 \end{pmatrix}}_{{\mathbf{A}}} \begin{pmatrix} x\\ y\\ v_x\\ v_y \end{pmatrix}_{n-1} . \tag{3.13}
+> \begin{pmatrix} x\\ y\\ v_x\\ v_y \end{pmatrix}_n = \underbrace{\begin{pmatrix} 1&0&\Delta t&0\\ 0&1&0&\Delta t\\ 0&0&1&0\\ 0&0&0&1 \end{pmatrix}}_{{\mathbf{A}}} \begin{pmatrix} x\\ y\\ v_x\\ v_y \end{pmatrix}_{n-1} . \qquad\qquad (3.13)
 > ```
 
 > **numpy for the filter.** Vectors and matrices are numpy arrays ([numpy for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html)). Try the lines in `python3` in terminal 3:
@@ -128,7 +124,7 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 For every fix on `/muster/gps_cov` the node calls your `correct(z, H, R)`. What is missing is the measurement model of the GPS. The GPS measures the position $`(x_\text{GPS}, y_\text{GPS})`$ with the variances $`\sigma_x^2`$ and $`\sigma_y^2`$. The filter predicts this measurement from the position in its state:
 
 ```math
-\hat{\vec y} = \begin{pmatrix} x_\text{GPS} \\ y_\text{GPS} \end{pmatrix} , \qquad \tilde{\vec y} = {\mathbf{H}} \tilde{\vec x} = \begin{pmatrix} x \\ y \end{pmatrix} , \qquad {\mathbf{R}} = \begin{pmatrix} \sigma_x^2 & 0 \\ 0 & \sigma_y^2 \end{pmatrix} . \tag{1}
+\hat{\vec y} = \begin{pmatrix} x_\text{GPS} \\ y_\text{GPS} \end{pmatrix} , \qquad \tilde{\vec y} = {\mathbf{H}} \tilde{\vec x} = \begin{pmatrix} x \\ y \end{pmatrix} , \qquad {\mathbf{R}} = \begin{pmatrix} \sigma_x^2 & 0 \\ 0 & \sigma_y^2 \end{pmatrix} . \qquad\qquad (1)
 ```
 
 With $`\tilde{\vec x} = (x, y, v_x, v_y){^{\mathsf{T}}}`$, $`{\mathbf{H}}`$ has two rows (the measured values) and four columns (the state). Write down which $`{\mathbf{H}}`$ gives $`{\mathbf{H}} \tilde{\vec x} = (x, y){^{\mathsf{T}}}`$ before you code it.

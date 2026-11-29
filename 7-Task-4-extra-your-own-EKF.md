@@ -19,7 +19,7 @@ With the heading in the state this fails. Example: the robot stands at the origi
 The EKF replaces the non-linear function by its tangent at the current estimate $`\hat x`$, the Taylor series up to the first derivative:
 
 ```math
-f(x) \approx f(\hat x) + f'(\hat x)\,(x - \hat x) . \tag{4}
+f(x) \approx f(\hat x) + f'(\hat x)\,(x - \hat x) . \qquad\qquad (4)
 ```
 
 Close to $`\hat x`$ this is a straight line, and a straight line keeps a normal distribution normal: $`\mathcal N(\hat x, \sigma^2)`$ becomes $`\mathcal N\big(f(\hat x),\ f'(\hat x)^2 \sigma^2\big)`$. The mean goes through $`f`$ itself, the standard deviation is scaled by the slope. Example: $`y = d \sin\theta`$ with $`d = 3`$ m at $`\hat\theta = 0`$. The slope is $`f'(0) = d\cos 0 = 3`$ m, so $`\sigma_\theta = 0.1`$ rad becomes $`\sigma_y \approx 0.3`$ m.
@@ -27,7 +27,7 @@ Close to $`\hat x`$ this is a straight line, and a straight line keeps a normal 
 With several inputs and outputs the slope becomes a matrix, the *Jacobian*: row $`i`$ belongs to output $`f_i`$, column $`j`$ to input $`x_j`$,
 
 ```math
-{\mathbf{J}} = \frac{\partial \vec f}{\partial \vec x} , \qquad J_{ij} = \frac{\partial f_i}{\partial x_j} . \tag{5}
+{\mathbf{J}} = \frac{\partial \vec f}{\partial \vec x} , \qquad J_{ij} = \frac{\partial f_i}{\partial x_j} . \qquad\qquad (5)
 ```
 
 A partial derivative $`\partial f_i / \partial x_j`$ is the ordinary derivative by $`x_j`$, with all other variables held constant. Example: a laser beam of length $`r`$ at the angle $`\varphi`$ ends at
@@ -67,13 +67,13 @@ State and input:
 The odometry is no longer a measurement. It is the input $`\hat{\vec u}_n`$ of the model, the input of (3.6). Over $`\Delta t`$ seconds the robot moves by its velocity, rotated into the world frame, and turns by $`\omega\,\Delta t`$:
 
 ```math
-\vec f(\vec x, \vec u) = \begin{pmatrix} x + (v_x^R \cos\theta - v_y^R \sin\theta)\,\Delta t \\ y + (v_x^R \sin\theta + v_y^R \cos\theta)\,\Delta t \\ \theta + \omega\,\Delta t \end{pmatrix} . \tag{6}
+\vec f(\vec x, \vec u) = \begin{pmatrix} x + (v_x^R \cos\theta - v_y^R \sin\theta)\,\Delta t \\ y + (v_x^R \sin\theta + v_y^R \cos\theta)\,\Delta t \\ \theta + \omega\,\Delta t \end{pmatrix} . \qquad\qquad (6)
 ```
 
 Its Jacobian, [eq. (5)](#linearization) applied to [eq. (6)](#the-model-of-the-robot): $`x`$ appears only in $`f_1`$, with factor 1, $`y`$ only in $`f_2`$, $`\theta`$ in all three rows:
 
 ```math
-{\mathbf{F}} = \frac{\partial \vec f}{\partial \vec x} = \begin{pmatrix} 1 & 0 & \partial f_1 / \partial\theta \\ 0 & 1 & \partial f_2 / \partial\theta \\ 0 & 0 & 1 \end{pmatrix} . \tag{7}
+{\mathbf{F}} = \frac{\partial \vec f}{\partial \vec x} = \begin{pmatrix} 1 & 0 & \partial f_1 / \partial\theta \\ 0 & 1 & \partial f_2 / \partial\theta \\ 0 & 0 & 1 \end{pmatrix} . \qquad\qquad (7)
 ```
 
 The two entries $`\partial f_1/\partial\theta`$ and $`\partial f_2/\partial\theta`$ you derive yourself (question 3 at the end of this subsection).
