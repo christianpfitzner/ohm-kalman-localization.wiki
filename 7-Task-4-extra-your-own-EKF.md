@@ -78,7 +78,7 @@ Its Jacobian, [eq. (5)](#linearization) applied to [eq. (6)](#the-model-of-the-r
 
 The two entries $`\partial f_1/\partial\theta`$ and $`\partial f_2/\partial\theta`$ you derive yourself (question 3 at the end of this subsection).
 
-**Process noise.** The model itself is exact; what is uncertain is the input. The odometry velocity has the standard deviation $`\sigma_v`$, the turn rate $`\sigma_\omega`$: $`{\mathbf{M}} = \operatorname{diag}(\sigma_v^2, \sigma_v^2, \sigma_\omega^2)`$. This noise reaches the state through the Jacobian by the input, $`{\mathbf{G}} = \partial \vec f / \partial \vec u`$: a velocity error of 0.1 m/s moves the position by $`0.1\,\Delta t`$ in the direction the robot is heading. So $`{\mathbf{Q}} = {\mathbf{G}} {\mathbf{M}} {\mathbf{G}}{^{\mathsf{T}}}`$. It is given: `input_noise(x, dt, sigma_v, sigma_w)`. As in task 2, $`\sigma_v`$ has to cover the 3 % error of the odometry, not only its noise.
+**Process noise.** The model itself is exact; what is uncertain is the input. The odometry velocity has the standard deviation $`\sigma_v`$, the turn rate $`\sigma_\omega`$: $`{\mathbf{M}} = \mathrm{diag}(\sigma_v^2, \sigma_v^2, \sigma_\omega^2)`$. This noise reaches the state through the Jacobian by the input, $`{\mathbf{G}} = \partial \vec f / \partial \vec u`$: a velocity error of 0.1 m/s moves the position by $`0.1\,\Delta t`$ in the direction the robot is heading. So $`{\mathbf{Q}} = {\mathbf{G}} {\mathbf{M}} {\mathbf{G}}{^{\mathsf{T}}}`$. It is given: `input_noise(x, dt, sigma_v, sigma_w)`. As in task 2, $`\sigma_v`$ has to cover the 3 % error of the odometry, not only its noise.
 
 **Correction.** The GPS measures $`x`$ and $`y`$: $`\vec h(\vec x) = (x, y){^{\mathsf{T}}}`$, linear, $`{\mathbf{H}} = \big(\begin{smallmatrix}1&0&0\\0&1&0\end{smallmatrix}\big)`$. Your `correct` of task 1 stays as it is.
 
@@ -89,7 +89,7 @@ The GPS measures only $`x`$ and $`y`$, and still the heading improves. The third
 > **❓ Questions on the theory, before you code**
 >
 > 1. Why can the Kalman filter of tasks 1 and 2 not estimate $`\theta`$? Answer with [fig. 4](#why-a-linear-model-is-needed).
-> 2. Compute $`{\mathbf{J}}`$ of the laser example for $`r = 2`$ m and $`\varphi = 90^\circ`$, and $`{\mathbf{J}} {\mathbf{P}} {\mathbf{J}}{^{\mathsf{T}}}`$ for $`{\mathbf{P}} = \operatorname{diag}(0.01\,\text{m}^2,\ 0.01\,\text{rad}^2)`$. Which standard deviation does the angle cause, and in which direction?
+> 2. Compute $`{\mathbf{J}}`$ of the laser example for $`r = 2`$ m and $`\varphi = 90^\circ`$, and $`{\mathbf{J}} {\mathbf{P}} {\mathbf{J}}{^{\mathsf{T}}}`$ for $`{\mathbf{P}} = \mathrm{diag}(0.01\,\text{m}^2,\ 0.01\,\text{rad}^2)`$. Which standard deviation does the angle cause, and in which direction?
 > 3. Derive $`\partial f_1/\partial\theta`$ and $`\partial f_2/\partial\theta`$ of [eq. (6)](#the-model-of-the-robot), the two open entries of $`{\mathbf{F}}`$ in [eq. (7)](#the-model-of-the-robot). You code them in 4.2.
 
 ## 7.2 Your EKF
@@ -110,7 +110,7 @@ The GPS measures only $`x`$ and $`y`$, and still the heading improves. The third
 > ros2 run ohm_kalman_localization kalman_node.py --ros-args -p task:=4 -p sigma_v:=0.2
 > ```
 
-> ✏️ **STUDENT 4.1** &nbsp; 💡 `python3 hint.py 4.1`
+> ✏️ **STUDENT 4.1** &nbsp; 📄 [`student/models.py`, line 129](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L129) &nbsp; 💡 `python3 hint.py 4.1`
 >
 > **where** `models.py`, `motion_model(x, u, dt)`
 >
@@ -120,7 +120,7 @@ The GPS measures only $`x`$ and $`y`$, and still the heading improves. The third
 >
 > **test** `python3 check.py 4.1`
 
-> ✏️ **STUDENT 4.2** &nbsp; 💡 `python3 hint.py 4.2`
+> ✏️ **STUDENT 4.2** &nbsp; 📄 [`student/models.py`, line 152](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L152) &nbsp; 💡 `python3 hint.py 4.2`
 >
 > **where** `models.py`, `motion_jacobian(x, u, dt)`
 >
@@ -130,7 +130,7 @@ The GPS measures only $`x`$ and $`y`$, and still the heading improves. The third
 >
 > **test** `python3 check.py 4.2` compares your $`{\mathbf{F}}`$ with a numerical derivative of your $`\vec f`$
 
-> ✏️ **STUDENT 4.3** &nbsp; 💡 `python3 hint.py 4.3`
+> ✏️ **STUDENT 4.3** &nbsp; 📄 [`student/kalman_filter.py`, line 72](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L72) &nbsp; 💡 `python3 hint.py 4.3`
 >
 > **where** `kalman_filter.py`, `predict_nonlinear(self, x_new, F, Q)`
 >
@@ -160,7 +160,7 @@ ros2 param set /kalman theta0 1.5
 ros2 service call /kalman/reset std_srvs/srv/Trigger
 ```
 
-> ✏️ **STUDENT 4.4** &nbsp; 💡 `python3 hint.py 4.4`
+> ✏️ **STUDENT 4.4** &nbsp; 📄 [`student/kalman_node.py`, line 125](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_node.py#L125) &nbsp; 💡 `python3 hint.py 4.4`
 >
 > **where** `kalman_node.py`, `create_reset_service(self)`
 >
@@ -170,7 +170,7 @@ ros2 service call /kalman/reset std_srvs/srv/Trigger
 >
 > **test** `python3 check.py 4.4`; with the node running, `ros2 service list` shows `/kalman/reset`
 
-> ✏️ **STUDENT 4.5** &nbsp; 💡 `python3 hint.py 4.5`
+> ✏️ **STUDENT 4.5** &nbsp; 📄 [`student/kalman_node.py`, line 139](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_node.py#L139) &nbsp; 💡 `python3 hint.py 4.5`
 >
 > **where** `kalman_node.py`, `on_reset(self, request, response)`
 >

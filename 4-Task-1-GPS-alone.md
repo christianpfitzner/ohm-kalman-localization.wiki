@@ -55,7 +55,7 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 >
 > An equation becomes one line, the matrices in the same order: $`{\mathbf{C}} {\mathbf{D}}{^{\mathsf{T}}} \vec w`$ is `C @ D.T @ w`. A numpy error `matmul: Input operand ... has a mismatch` means the shapes do not fit: print the `.shape` of each factor.
 
-> ✏️ **STUDENT 1.1** &nbsp; 💡 `python3 hint.py 1.1`
+> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/models.py`, line 36](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L36) &nbsp; 💡 `python3 hint.py 1.1`
 >
 > **where** `models.py`, `cv_model(dt)`
 >
@@ -65,7 +65,7 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 >
 > **test** `cv_model(0.5) @ [0, 0, 2, 4]` gives `[1, 2, 2, 4]`; `python3 check.py 1.1`
 
-> ✏️ **STUDENT 1.2** &nbsp; 💡 `python3 hint.py 1.2`
+> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/kalman_filter.py`, line 58](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L58) &nbsp; 💡 `python3 hint.py 1.2`
 >
 > **where** `kalman_filter.py`, `predict(self, A, Q)`
 >
@@ -75,7 +75,7 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 >
 > **test** `python3 check.py 1.2`
 
-> ✏️ **STUDENT 1.3** &nbsp; 💡 `python3 hint.py 1.3`
+> ✏️ **STUDENT 1.3** &nbsp; 📄 [`student/kalman_filter.py`, line 106](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L106) &nbsp; 💡 `python3 hint.py 1.3`
 >
 > **where** `kalman_filter.py`, `kalman_gain(P, H, R)`, the function below the class
 >
@@ -85,7 +85,7 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 >
 > **test** `python3 check.py 1.3`: the covariance example of the script
 
-> ✏️ **STUDENT 1.4** &nbsp; 💡 `python3 hint.py 1.4`
+> ✏️ **STUDENT 1.4** &nbsp; 📄 [`student/kalman_filter.py`, line 89](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L89) &nbsp; 💡 `python3 hint.py 1.4`
 >
 > **where** `kalman_filter.py`, `correct(self, z, H, R)`
 >
@@ -129,7 +129,7 @@ For every fix on `/muster/gps_cov` the node calls your `correct(z, H, R)`. What 
 
 With $`\tilde{\vec x} = (x, y, v_x, v_y){^{\mathsf{T}}}`$, $`{\mathbf{H}}`$ has two rows (the measured values) and four columns (the state). Write down which $`{\mathbf{H}}`$ gives $`{\mathbf{H}} \tilde{\vec x} = (x, y){^{\mathsf{T}}}`$ before you code it.
 
-> ✏️ **STUDENT 1.5** &nbsp; 💡 `python3 hint.py 1.5`
+> ✏️ **STUDENT 1.5** &nbsp; 📄 [`student/models.py`, line 80](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L80) &nbsp; 💡 `python3 hint.py 1.5`
 >
 > **where** `models.py`, `gps_measurement(msg)`
 >

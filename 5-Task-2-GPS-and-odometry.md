@@ -54,7 +54,7 @@ The filter predicts it from the velocity in its state. Both components have the 
 
 $`{\mathbf{H}}`$ is $`2 \times 4`$ again; it now takes $`v_x`$ and $`v_y`$ out of the state. The position is not measured by the odometry, but it profits: the prediction moves $`x`$ by $`v_x \Delta t`$ (first row of $`{\mathbf{A}}`$), so a correct velocity keeps the position correct between two fixes.
 
-> ✏️ **STUDENT 2.1** &nbsp; 💡 `python3 hint.py 2.1`
+> ✏️ **STUDENT 2.1** &nbsp; 📄 [`student/models.py`, line 107](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L107) &nbsp; 💡 `python3 hint.py 2.1`
 >
 > **where** `models.py`, `odom_measurement(msg, sigma_v)`
 >
