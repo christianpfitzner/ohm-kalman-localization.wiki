@@ -54,7 +54,7 @@ The filter predicts it from the velocity in its state. Both components have the 
 
 $`{\mathbf{H}}`$ is $`2 \times 4`$ again; it now takes $`v_x`$ and $`v_y`$ out of the state. The position is not measured by the odometry, but it profits: the prediction moves $`x`$ by $`v_x \Delta t`$ (first row of $`{\mathbf{A}}`$), so a correct velocity keeps the position correct between two fixes.
 
-> ✏️ **STUDENT 2.1** &nbsp; 📄 [`student/models.py`, line 107](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L107) &nbsp; 💡 `python3 hint.py 2.1`
+> ✏️ **STUDENT 2.1** &nbsp; 📄 [`student/models.py`, lines 104–108](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L104-L108) &nbsp; 💡 `python3 hint.py 2.1`
 >
 > **where** `models.py`, `odom_measurement(msg, sigma_v)`
 >
@@ -63,6 +63,18 @@ $`{\mathbf{H}}`$ is $`2 \times 4`$ again; it now takes $`v_x`$ and $`v_y`$ out o
 > **write** `z` $`= \hat{\vec y}`$ of [eq. (2)](#the-measurement-model-of-the-odometry), `H` $`= {\mathbf{H}}`$ ($`2 \times 4`$) and `R` $`= {\mathbf{R}}`$ ($`2 \times 2`$) of [eq. (3)](#the-measurement-model-of-the-odometry), as numpy arrays
 >
 > **test** `python3 check.py 2.1`
+>
+> <details><summary>Placeholder 2.1 in <code>student/models.py</code></summary>
+>
+> ```python
+> # z, H, R of the odometry (handout, STUDENT 2.1): z the velocity rotated into the world frame by theta,
+> # H takes vx and vy out of the state, R = sigma_v^2 I
+> # TODO STUDENT 2.1
+> raise NotImplementedError("STUDENT 2.1")
+> return z, H, R
+> ```
+>
+> </details>
 
 Run the values of $`\sigma_v`$ in [table 3](#the-measurement-model-of-the-odometry), one lap each.
 

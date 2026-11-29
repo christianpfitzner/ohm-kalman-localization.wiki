@@ -55,7 +55,7 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 >
 > An equation becomes one line, the matrices in the same order: $`{\mathbf{C}} {\mathbf{D}}{^{\mathsf{T}}} \vec w`$ is `C @ D.T @ w`. A numpy error `matmul: Input operand ... has a mismatch` means the shapes do not fit: print the `.shape` of each factor.
 
-> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/models.py`, line 36](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L36) &nbsp; 💡 `python3 hint.py 1.1`
+> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/models.py`, lines 34–37](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L34-L37) &nbsp; 💡 `python3 hint.py 1.1`
 >
 > **where** `models.py`, `cv_model(dt)`
 >
@@ -64,8 +64,19 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 > **write** `A` $`= {\mathbf{A}}`$ of (3.13), a $`4 \times 4`$ numpy array
 >
 > **test** `cv_model(0.5) @ [0, 0, 2, 4]` gives `[1, 2, 2, 4]`; `python3 check.py 1.1`
+>
+> <details><summary>Placeholder 1.1 in <code>student/models.py</code></summary>
+>
+> ```python
+> # A of eq. (3.13) for a step of dt seconds, 4 x 4
+> # TODO STUDENT 1.1
+> raise NotImplementedError("STUDENT 1.1")
+> return A
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/kalman_filter.py`, line 58](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L58) &nbsp; 💡 `python3 hint.py 1.2`
+> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/kalman_filter.py`, lines 56–58](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L56-L58) &nbsp; 💡 `python3 hint.py 1.2`
 >
 > **where** `kalman_filter.py`, `predict(self, A, Q)`
 >
@@ -74,8 +85,18 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 > **write** `self.x` $`\leftarrow \tilde{\vec x}_n`$ of (3.6) and `self.P` $`\leftarrow \tilde{{\mathbf{P}}}_n`$ of (3.8)
 >
 > **test** `python3 check.py 1.2`
+>
+> <details><summary>Placeholder 1.2 in <code>student/kalman_filter.py</code></summary>
+>
+> ```python
+> # overwrite self.x and self.P with the prediction, eq. (3.6) and (3.8), here without B u
+> # TODO STUDENT 1.2
+> raise NotImplementedError("STUDENT 1.2")
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 1.3** &nbsp; 📄 [`student/kalman_filter.py`, line 106](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L106) &nbsp; 💡 `python3 hint.py 1.3`
+> ✏️ **STUDENT 1.3** &nbsp; 📄 [`student/kalman_filter.py`, lines 104–107](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L104-L107) &nbsp; 💡 `python3 hint.py 1.3`
 >
 > **where** `kalman_filter.py`, `kalman_gain(P, H, R)`, the function below the class
 >
@@ -84,8 +105,19 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 > **write** first `S` $`= {\mathbf{H}} \tilde{{\mathbf{P}}}_n {\mathbf{H}}{^{\mathsf{T}}} + {\mathbf{R}}`$, the bracket of (3.10), then `K` $`= {\mathbf{K}}_n`$ of (3.10). For a GPS fix `K` is $`4 \times 2`$: one row per entry of the state, one column per measured value. The `return` is below your lines
 >
 > **test** `python3 check.py 1.3`: the covariance example of the script
+>
+> <details><summary>Placeholder 1.3 in <code>student/kalman_filter.py</code></summary>
+>
+> ```python
+> # first S = H P H^T + R, the bracket of eq. (3.10), then K = P H^T S^-1
+> # TODO STUDENT 1.3
+> raise NotImplementedError("STUDENT 1.3")
+> return K
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 1.4** &nbsp; 📄 [`student/kalman_filter.py`, line 89](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L89) &nbsp; 💡 `python3 hint.py 1.4`
+> ✏️ **STUDENT 1.4** &nbsp; 📄 [`student/kalman_filter.py`, lines 87–89](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L87-L89) &nbsp; 💡 `python3 hint.py 1.4`
 >
 > **where** `kalman_filter.py`, `correct(self, z, H, R)`
 >
@@ -94,6 +126,16 @@ The class `KalmanFilter` in `kalman_filter.py` keeps the state in `self.x` and i
 > **write** two lines: `self.x` $`\leftarrow \tilde{\vec x}^+_n`$ of (3.11), then `self.P` $`\leftarrow \tilde{{\mathbf{P}}}^+_n`$ of (3.12). On the right side `self.P` is still $`\tilde{{\mathbf{P}}}_n`$
 >
 > **test** `python3 check.py 1.4`: the covariance example and the worked example of the script
+>
+> <details><summary>Placeholder 1.4 in <code>student/kalman_filter.py</code></summary>
+>
+> ```python
+> # two lines: self.x with eq. (3.11), then self.P with eq. (3.12)
+> # TODO STUDENT 1.4
+> raise NotImplementedError("STUDENT 1.4")
+> ```
+>
+> </details>
 
 > Given in `models.py`: `process_noise(dt, sigma_a)`. The model keeps the velocity constant, the robot brakes and turns. $`{\mathbf{Q}}`$ models this as an unknown acceleration with standard deviation $`\sigma_a`$, constant over the step: per axis $`{\mathbf{Q}} = \sigma_a^2 \, \vec g \vec g{^{\mathsf{T}}}`$ with $`\vec g = (\Delta t^2/2,\ \Delta t){^{\mathsf{T}}}`$. The node uses $`\sigma_a = 0.3`$ m/s$`^2`$: the robot brakes and starts with 0.3 m/s$`^2`$.
 
@@ -129,7 +171,7 @@ For every fix on `/muster/gps_cov` the node calls your `correct(z, H, R)`. What 
 
 With $`\tilde{\vec x} = (x, y, v_x, v_y){^{\mathsf{T}}}`$, $`{\mathbf{H}}`$ has two rows (the measured values) and four columns (the state). Write down which $`{\mathbf{H}}`$ gives $`{\mathbf{H}} \tilde{\vec x} = (x, y){^{\mathsf{T}}}`$ before you code it.
 
-> ✏️ **STUDENT 1.5** &nbsp; 📄 [`student/models.py`, line 80](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L80) &nbsp; 💡 `python3 hint.py 1.5`
+> ✏️ **STUDENT 1.5** &nbsp; 📄 [`student/models.py`, lines 77–81](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L77-L81) &nbsp; 💡 `python3 hint.py 1.5`
 >
 > **where** `models.py`, `gps_measurement(msg)`
 >
@@ -138,6 +180,18 @@ With $`\tilde{\vec x} = (x, y, v_x, v_y){^{\mathsf{T}}}`$, $`{\mathbf{H}}`$ has 
 > **write** `z` $`= \hat{\vec y}`$, `H` $`= {\mathbf{H}}`$ ($`2 \times 4`$) and `R` $`= {\mathbf{R}}`$ ($`2 \times 2`$) of [eq. (1)](#42-gps-fixes-into-the-filter), as numpy arrays
 >
 > **test** `python3 check.py 1.5`
+>
+> <details><summary>Placeholder 1.5 in <code>student/models.py</code></summary>
+>
+> ```python
+> # z, H, R of the GPS (handout, STUDENT 1.5): z the measured position, H takes x and y out of the state,
+> # R the variances of x and y from msg.pose.covariance (6 x 6, row by row: x y z roll pitch yaw)
+> # TODO STUDENT 1.5
+> raise NotImplementedError("STUDENT 1.5")
+> return z, H, R
+> ```
+>
+> </details>
 
 The node starts at the first fix with velocity 0 and $`\sigma_v = 1`$ m/s, predicts ten times per second and corrects with every fix. Every 5 s it prints the state, $`\sigma`$ and the gain $`K`$ of $`x`$.
 

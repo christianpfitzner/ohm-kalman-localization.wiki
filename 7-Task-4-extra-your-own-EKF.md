@@ -110,7 +110,7 @@ The GPS measures only $`x`$ and $`y`$, and still the heading improves. The third
 > ros2 run ohm_kalman_localization kalman_node.py --ros-args -p task:=4 -p sigma_v:=0.2
 > ```
 
-> ✏️ **STUDENT 4.1** &nbsp; 📄 [`student/models.py`, line 129](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L129) &nbsp; 💡 `python3 hint.py 4.1`
+> ✏️ **STUDENT 4.1** &nbsp; 📄 [`student/models.py`, lines 127–129](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L127-L129) &nbsp; 💡 `python3 hint.py 4.1`
 >
 > **where** `models.py`, `motion_model(x, u, dt)`
 >
@@ -119,8 +119,18 @@ The GPS measures only $`x`$ and $`y`$, and still the heading improves. The third
 > **write** `x_new` $`= \vec f(\vec x, \vec u)`$ of [eq. (6)](#the-model-of-the-robot), a numpy array of three numbers. The line below your block keeps $`\theta`$ between $`-\pi`$ and $`\pi`$
 >
 > **test** `python3 check.py 4.1`
+>
+> <details><summary>Placeholder 4.1 in <code>student/models.py</code></summary>
+>
+> ```python
+> # x_new = f(x, u) of the handout (STUDENT 4.1), a numpy array of three numbers
+> # TODO STUDENT 4.1
+> raise NotImplementedError("STUDENT 4.1")
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 4.2** &nbsp; 📄 [`student/models.py`, line 152](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L152) &nbsp; 💡 `python3 hint.py 4.2`
+> ✏️ **STUDENT 4.2** &nbsp; 📄 [`student/models.py`, lines 150–153](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/models.py#L150-L153) &nbsp; 💡 `python3 hint.py 4.2`
 >
 > **where** `models.py`, `motion_jacobian(x, u, dt)`
 >
@@ -129,8 +139,19 @@ The GPS measures only $`x`$ and $`y`$, and still the heading improves. The third
 > **write** `F` $`= {\mathbf{F}}`$ of [eq. (7)](#the-model-of-the-robot) ($`3 \times 3`$), with $`\partial f_1/\partial\theta`$ and $`\partial f_2/\partial\theta`$ from question 3 of [section 7.1](#71-theory-of-the-ekf)
 >
 > **test** `python3 check.py 4.2` compares your $`{\mathbf{F}}`$ with a numerical derivative of your $`\vec f`$
+>
+> <details><summary>Placeholder 4.2 in <code>student/models.py</code></summary>
+>
+> ```python
+> # F = df/dx of the handout (STUDENT 4.2), 3 x 3: the identity plus the derivatives by theta
+> # TODO STUDENT 4.2
+> raise NotImplementedError("STUDENT 4.2")
+> return F
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 4.3** &nbsp; 📄 [`student/kalman_filter.py`, line 72](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L72) &nbsp; 💡 `python3 hint.py 4.3`
+> ✏️ **STUDENT 4.3** &nbsp; 📄 [`student/kalman_filter.py`, lines 70–72](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_filter.py#L70-L72) &nbsp; 💡 `python3 hint.py 4.3`
 >
 > **where** `kalman_filter.py`, `predict_nonlinear(self, x_new, F, Q)`
 >
@@ -139,6 +160,16 @@ The GPS measures only $`x`$ and $`y`$, and still the heading improves. The third
 > **write** `self.x` $`\leftarrow \tilde{\vec x}_n`$ and `self.P` $`\leftarrow \tilde{{\mathbf{P}}}_n`$ of the EKF column of the table above
 >
 > **test** `python3 check.py 4.3`, then `python3 check.py 4`: all of task 4 together
+>
+> <details><summary>Placeholder 4.3 in <code>student/kalman_filter.py</code></summary>
+>
+> ```python
+> # overwrite self.x with x_new = f(x, u) and self.P with the EKF covariance: as in predict, F in place of A
+> # TODO STUDENT 4.3
+> raise NotImplementedError("STUDENT 4.3")
+> ```
+>
+> </details>
 
 > The node predicts with every odometry message and corrects with every fix. It starts at the first fix with $`\theta_0 =`$ `theta0` and $`\sigma_{\theta 0} =`$ `sigma_theta0` (defaults 0 and 0.5 rad).
 
@@ -160,7 +191,7 @@ ros2 param set /kalman theta0 1.5
 ros2 service call /kalman/reset std_srvs/srv/Trigger
 ```
 
-> ✏️ **STUDENT 4.4** &nbsp; 📄 [`student/kalman_node.py`, line 125](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_node.py#L125) &nbsp; 💡 `python3 hint.py 4.4`
+> ✏️ **STUDENT 4.4** &nbsp; 📄 [`student/kalman_node.py`, lines 123–125](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_node.py#L123-L125) &nbsp; 💡 `python3 hint.py 4.4`
 >
 > **where** `kalman_node.py`, `create_reset_service(self)`
 >
@@ -169,8 +200,18 @@ ros2 service call /kalman/reset std_srvs/srv/Trigger
 > **write** one call of `self.create_service` with the type, the name `" /reset"` (the ` ` puts it below the name of the node: `/kalman/reset`) and the callback
 >
 > **test** `python3 check.py 4.4`; with the node running, `ros2 service list` shows `/kalman/reset`
+>
+> <details><summary>Placeholder 4.4 in <code>student/kalman_node.py</code></summary>
+>
+> ```python
+> # create the service: type Trigger, name "~/reset" (the node's own namespace), callback self.on_reset
+> # TODO STUDENT 4.4
+> raise NotImplementedError("STUDENT 4.4")
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 4.5** &nbsp; 📄 [`student/kalman_node.py`, line 139](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_node.py#L139) &nbsp; 💡 `python3 hint.py 4.5`
+> ✏️ **STUDENT 4.5** &nbsp; 📄 [`student/kalman_node.py`, lines 137–140](https://github.com/christianpfitzner/ohm-kalman-localization/blob/master/student/kalman_node.py#L137-L140) &nbsp; 💡 `python3 hint.py 4.5`
 >
 > **where** `kalman_node.py`, `on_reset(self, request, response)`
 >
@@ -179,6 +220,17 @@ ros2 service call /kalman/reset std_srvs/srv/Trigger
 > **write** read the parameters, drop the filter (`self.kf = None`), set `response.success` and a short `response.message`. The `return` below your block sends the answer
 >
 > **test** `python3 check.py 4.5`; `ros2 service call` prints your message
+>
+> <details><summary>Placeholder 4.5 in <code>student/kalman_node.py</code></summary>
+>
+> ```python
+> # read the parameters again, drop the filter (self.kf), fill the response; the return below sends it
+> # TODO STUDENT 4.5
+> raise NotImplementedError("STUDENT 4.5")
+> return response
+> ```
+>
+> </details>
 
 1. Start the node. Terminal 2 prints $`\theta`$ and its $`\sigma`$, the monitor the error of the heading. In RViz the red arrow is now your estimated heading. Run one lap and fill in the first row of [table 6](#restarting-the-filter-a-ros-service).
 2. Start with a wrong heading, 1.5 rad or 86°: set `theta0` to 1.5 and `sigma_theta0` to 2.0 with `ros2 param set`. Call `/kalman/reset` when the robot enters the lower straight: there it drives along $`x`$, $`\theta = 0`$, for 16 s. Note $`\theta`$ of terminal 2 after 5, 10 and 15 s. Next lap the same with `sigma_theta0` 0.05. Plot the variance of $`\theta`$ in `rqt_plot` during both runs and while the robot stands at the stop: `/muster/kf/pose/pose/covariance[35]`.
