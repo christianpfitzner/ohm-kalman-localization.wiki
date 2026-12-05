@@ -98,7 +98,7 @@ ros2 run ohm_kalman_localization plot_run.py
 python3 hint.py 1.3
 ```
 
-`python3 hint.py` alone lists the hints you have opened. A hint needs a try of your own first.
+`python3 hint.py` alone lists the hints you have opened. The first hint of a block opens at once, the next one only after a try of your own (the `raise` line is gone) and five minutes after the previous one.
 
 <img src="images/nodegraph.png" alt="nodegraph">
 
